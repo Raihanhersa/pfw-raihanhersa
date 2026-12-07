@@ -13,8 +13,19 @@ class CheckRole
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
-    {
-        return $next($request);
-    }
+    public function handle(Request $request, Closure $next, string ...$roles): Response
+{
+    $user = $request->user();
+
+     if (!$user) {
+	       abort(401);
+	   }
+	
+	   if (!in_array($user->role, $roles, true)) {
+	       abort(403, 'Anda tidak memiliki izin.');
+	   }
+
+	  return $next($request);
+}
+
 }
